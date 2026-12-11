@@ -1,5 +1,5 @@
-const express = require('express'); // Import\Conect express lib
-const router = express.Router(); // Create router Object
+const express = require('express');
+const router = express.Router();
 const ordersController = require('../Controllers/orders');
 
 
