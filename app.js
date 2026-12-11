@@ -1,8 +1,8 @@
 const express = require('express');
 const app = express();
 const morgan = require('morgan');
-const usersRouter = require('./API/v1.0.0/Routes/users');
-const productsRouter = require('./API/v1.0.0/Routes/products');
+const usersRouter = require('./API/V1.0.0/Routes/users');
+const productsRouter = require('./API/V1.0.0/Routes/products');
 const categorysRouter = require('./API/V1.0.0/Routes/categorys');
 const ordersRouter = require('./API/V1.0.0/Routes/orders');
 app.use(morgan('dev'));

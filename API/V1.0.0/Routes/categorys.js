@@ -3,11 +3,11 @@ const router = express.Router();
 const categorysController = require('../Controllers/categorys');
 
 
-router.get('/', categorysController.getAll); // Endpoint Definition GET to All Products
-router.get('/:id',categorysController.getById); // GET product by id 
-router.post('/',categorysController.add); // POST new product
-router.delete('/:id',categorysController.delete); // DELETE product by id 
-router.put('/:id',categorysController.update); // PUT product by id (update)
+router.get('/', categorysController.getAll); // Endpoint Definition GET to All category
+router.get('/:id',categorysController.getById); // GET category by id 
+router.post('/',categorysController.add); // POST new category
+router.delete('/:id',categorysController.delete); // DELETE category by id 
+router.put('/:id',categorysController.update); // PUT category by id (update)
 
 
 module.exports = router;
