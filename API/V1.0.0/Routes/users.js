@@ -3,7 +3,6 @@ const router = express.Router();
 const usersController = require('../Controllers/users');
 
 
-
 router.get('/',usersController.getAll); // Endpoint Definition GET to all Users
 router.get('/:id',usersController.getById); // GET user by id
 router.post('/',usersController.add); // Endpoing Definition POST User
