@@ -8,6 +8,7 @@ const categorysRouter = require('./API/V1.0.0/Routes/categorys');
 const ordersRouter = require('./API/V1.0.0/Routes/orders');
 app.use(morgan('dev'));
 app.use(express.json());
+app.use(express.urlencoded());
 
 const connectStr = `mongodb+srv://${process.env.MONGOUSER}:${process.env.MONGOPASS}@cluster0.pyiqbfj.mongodb.net/ecomm`;
 mongoose.connect(connectStr)

@@ -1,21 +1,34 @@
 const products = require('../Models/products');
 
-module.exports={
-    getAll: async (req,res) => {
+module.exports = {
+    getAll: async (req, res) => {
         const data = await products.find();
-        return res.status(200).json(data);},
+        return res.status(200).json(data);
+    },
 
-
-    getById:(req,res)=>{
-        const id = Number(req.params.id);
-        const product = products.find(p => p.id === id);
-        if (!product) {
-            return res.status(404).json({msg: "product not found"});
+    getById: async (req, res) => {
+        const id = req.params.id;
+        const data = await products.findOne({ pid: id });
+        if (!data) {
+            return res.status(404).json({ msg: "product not found" });
         }
-        return res.status(200).json(product);},
+        return res.status(200).json(data);
+    },
 
-    add:(req,res)=>{
-        return res.status(201).json({msg: "new product has been added"})},
-    update:(req,res)=>{return res.status(200).json({msg: "the product has been updated"})},
-    delete:(req,res)=>{return res.status(200).json({msg: "the product has been deleted"})}
+    add: async (req, res) => {
+        const data = await products.create(req.body)
+        return res.status(201).json(data);
+    },
+
+    update: async (req, res) => { 
+        const id = req.params.id;
+        const data = await products.updateOne({pid: id }, req.body)
+        if (data.matchedCount === 0) {
+            return res.status(404).json({ msg: "product not found" });
+        }
+        return res.status(200).json(data);
+    },
+    
+    
+        delete: (req, res) => { return res.status(200).json({ msg: "the product has been deleted" }) }
 };
