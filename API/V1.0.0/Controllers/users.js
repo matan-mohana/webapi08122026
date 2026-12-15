@@ -1,7 +1,11 @@
 const users = require('../Models/users');
 
 module.exports={
-    getAll:(req,res)=>{return res.status(200).json(users)},
+        getAll: async (req,res) => {
+            const data = await users.find();
+            return res.status(200).json(data);},
+
+
     getById:(req,res)=>{
         const id = Number(req.params.id);
         const user = users.find(u => u.id === id);

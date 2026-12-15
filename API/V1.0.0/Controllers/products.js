@@ -2,8 +2,8 @@ const products = require('../Models/products');
 
 module.exports={
     getAll: async (req,res) => {
-    const data = await products.find();
-    return res.status(200).json(data);},
+        const data = await products.find();
+        return res.status(200).json(data);},
 
 
     getById:(req,res)=>{

@@ -1,7 +1,10 @@
 const categorys = require('../Models/categorys');
 
 module.exports={
-    getAll:(req,res)=>{return res.status(200).json(categorys)},
+        getAll: async (req,res) => {
+            const data = await categorys.find();
+            return res.status(200).json(data);},
+
     getById:(req,res)=>{
         const id = Number(req.params.id);
         const category = categorys.find(c => c.id === id);

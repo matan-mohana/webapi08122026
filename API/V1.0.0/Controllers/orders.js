@@ -1,7 +1,10 @@
 const orders = require('../Models/orders');
 
 module.exports={
-    getAll:(req,res)=>{return res.status(200).json(orders)},
+    getAll: async (req,res) => {
+        const data = await orders.find();
+        return res.status(200).json(data);},
+
     getById:(req,res)=>{
         const id = Number(req.params.id);
         const order = orders.find(o => o.id === id);
