@@ -17,25 +17,24 @@ module.exports = {
 
     add: async (req, res) => {
         const data = await products.create(req.body);
-        return res.status(201).json({msg: "product created", product: data });
+        return res.status(201).json({ msg: "product created", product: data });
     },
 
-    update: async (req, res) => { 
+    update: async (req, res) => {
         const id = req.params.id;
-        const data = await products.updateOne({pid: id }, req.body);
+        const data = await products.updateOne({ pid: id }, req.body);
         if (data.matchedCount === 0) {
             return res.status(404).json({ msg: "product not found" });
         }
-        return res.status(200).json({msg: "product updated"});
+        return res.status(200).json({ msg: "product updated" });
     },
-    
-    
-    delete: async (req, res) => { 
+
+    delete: async (req, res) => {
         const id = req.params.id;
-        const data = await products.deleteOne({pid: id});
+        const data = await products.deleteOne({ pid: id });
         if (data.deletedCount === 0) {
-            return res.status(404).json({msg: "product not found" });
+            return res.status(404).json({ msg: "product not found" });
         }
-        return res.status(200).json({msg: "the product has been deleted"});
+        return res.status(200).json({ msg: "the product has been deleted" });
     }
 };

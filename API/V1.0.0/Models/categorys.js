@@ -1,8 +1,9 @@
 const mongoose = require('mongoose');
 
+
 const categorySchema = new mongoose.Schema({
-    name: String,
-    description: String
+    name: { type: String, required: true, unique: true},
+    description: {type: String, required: true}
 });
 
 const categoryModel = mongoose.model('category', categorySchema, 'category');
