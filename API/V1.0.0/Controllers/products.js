@@ -7,8 +7,8 @@ module.exports = {
     },
 
     getById: async (req, res) => {
-        const id = req.params.id;
-        const data = await products.findOne({ pid: id });
+        const uid = req.params.id;
+        const data = await products.findOne({ uid: uid });
         if (!data) {
             return res.status(404).json({ msg: "product not found" });
         }

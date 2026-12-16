@@ -1,20 +1,40 @@
 const users = require('../Models/users');
 
-module.exports={
-        getAll: async (req,res) => {
-            const data = await users.find();
-            return res.status(200).json(data);},
+module.exports = {
+    getAll: async (req, res) => {
+        const data = await users.find();
+        return res.status(200).json(data);
+    },
 
-
-    getById:(req,res)=>{
-        const id = Number(req.params.id);
-        const user = users.find(u => u.id === id);
-        if (!user) {
-            return res.status(404).json({msg: "user not found"});
+    getById: async (req, res) => {
+        const uid = req.params.uid;
+        const data = await users.findOne({ uid: uid });
+        if (!data) {
+            return res.status(404).json({ msg: "user not found" });
         }
-        return res.status(200).json(user);},
+        return res.status(200).json(data);
+    },
 
-    add:(req,res)=>{return res.status(201).json({msg: "new user was added"})},
-    update:(req,res)=>{return res.status(200).json({msg: "user was updated"})},
-    delete:(req,res)=>{return res.status(200).json({msg: "user was deleted"})}
+    add: async (req, res) => {
+        const data = await users.create(req.body);
+        return res.status(201).json({ msg: "user created", user: data });
+    },
+
+    update: async (req, res) => {
+        const uid = req.params.uid;
+        const data = await users.updateOne({uid: uid }, req.body);
+        if (data.matchedCount === 0) {
+            return res.status(404).json({ msg: "user not found" });
+        }
+        return res.status(200).json({msg: "user updated" });
+    },
+
+    delete: async (req, res) => {
+        const uid = req.params.uid;
+        const data = await users.deleteOne({uid: uid });
+        if (data.deletedCount === 0) {
+            return res.status(404).json({msg: "user not found" });
+        }
+        return res.status(200).json({msg: "the user has been deleted" });
+    }
 }

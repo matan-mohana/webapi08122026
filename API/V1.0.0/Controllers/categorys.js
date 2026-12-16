@@ -16,7 +16,6 @@ module.exports = {
         return res.status(200).json(data);
     },
 
-
     add: async (req, res) => {
         const data = await categorys.create(req.body);
         return res.status(201).json({ msg: "category created", category: data });

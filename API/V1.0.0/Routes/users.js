@@ -4,10 +4,10 @@ const usersController = require('../Controllers/users');
 
 
 router.get('/',usersController.getAll); // Endpoint Definition GET to all Users
-router.get('/:id',usersController.getById); // GET user by id
+router.get('/:uid',usersController.getById); // GET user by id
 router.post('/',usersController.add); // Endpoint Definition POST User
-router.delete('/:id',usersController.delete); // Delete User
-router.put('/:id',usersController.update); // PUT user by id (update)
+router.delete('/:uid',usersController.delete); // Delete User
+router.put('/:uid',usersController.update); // PUT user by id (update)
 
 
 module.exports = router;
