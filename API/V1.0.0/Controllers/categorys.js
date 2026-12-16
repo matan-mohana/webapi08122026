@@ -24,7 +24,7 @@ module.exports = {
     update: async (req, res) => {
         const name = req.params.name;
         const data = await categorys.updateOne({ name: name }, req.body);
-        if (data.matchedCount === 0) {
+        if (!data.matchedCount) {
             return res.status(404).json({ msg: "category not found" });
         }
         return res.status(200).json({ msg: "category updated" });
@@ -33,7 +33,7 @@ module.exports = {
     delete: async (req, res) => {
         const name = req.params.name;
         const data = await categorys.deleteOne({ name: name });
-        if (data.deletedCount === 0) {
+        if (!data.deletedCount) {
             return res.status(404).json({ msg: "category not found" });
         }
         return res.status(200).json({ msg: "the category has been deleted" });

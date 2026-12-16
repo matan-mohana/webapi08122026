@@ -7,8 +7,8 @@ module.exports = {
     },
 
     getById: async (req, res) => {
-        const uid = req.params.id;
-        const data = await products.findOne({ uid: uid });
+        const pid = req.params.id;
+        const data = await products.findOne({ pid: pid });
         if (!data) {
             return res.status(404).json({ msg: "product not found" });
         }
@@ -22,8 +22,8 @@ module.exports = {
 
     update: async (req, res) => {
         const id = req.params.id;
-        const data = await products.updateOne({ pid: id }, req.body);
-        if (data.matchedCount === 0) {
+        const data = await products.updateOne({ pid: id }, req.body, {runValidators: true});
+        if (!data.matchedCount) {
             return res.status(404).json({ msg: "product not found" });
         }
         return res.status(200).json({ msg: "product updated" });
@@ -32,7 +32,7 @@ module.exports = {
     delete: async (req, res) => {
         const id = req.params.id;
         const data = await products.deleteOne({ pid: id });
-        if (data.deletedCount === 0) {
+        if (!data.deletedCount) {
             return res.status(404).json({ msg: "product not found" });
         }
         return res.status(200).json({ msg: "the product has been deleted" });

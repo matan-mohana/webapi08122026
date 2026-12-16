@@ -22,8 +22,8 @@ module.exports = {
 
     update: async (req, res) => {
         const uid = req.params.uid;
-        const data = await users.updateOne({uid: uid }, req.body);
-        if (data.matchedCount === 0) {
+        const data = await users.updateOne({uid: uid }, req.body, {runValidators: true});
+        if (!data.matchedCount) {
             return res.status(404).json({ msg: "user not found" });
         }
         return res.status(200).json({msg: "user updated" });
@@ -32,9 +32,9 @@ module.exports = {
     delete: async (req, res) => {
         const uid = req.params.uid;
         const data = await users.deleteOne({uid: uid });
-        if (data.deletedCount === 0) {
+        if (!data.deletedCount) {
             return res.status(404).json({msg: "user not found" });
         }
         return res.status(200).json({msg: "the user has been deleted" });
     }
-}
+};
